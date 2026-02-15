@@ -1,0 +1,66 @@
+.note {
+  position: absolute;
+  background-color: #FFE68F;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, opacity 0.2s;
+  user-select: none;
+}
+
+.note-header {
+  height: 24px;
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  cursor: move;
+}
+
+.drag-handle {
+  color: rgba(0,0,0,0.5);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.note-colors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.note-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  padding: 0;
+}
+
+.note-color-dot.active {
+  border: 2px solid rgba(0, 0, 0, 0.6);
+}
+
+.note-content {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  outline: none;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  cursor: se-resize;
+  background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.3) 50%);
+  border-radius: 0 0 4px 0;
+}
