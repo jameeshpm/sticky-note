@@ -7,6 +7,8 @@ import { TrashZone } from './TrashZone';
 import './Board.css';
 
 export const Board: React.FC = () => {
+
+
   const [state, dispatch] = useReducer(
     boardReducer,
     initialState,
@@ -17,30 +19,51 @@ export const Board: React.FC = () => {
     saveToStorage(state);
   }, [state]);
 
-  const createNote = useCallback((position: { x: number; y: number }) => {
-    dispatch({
-      type: 'CREATE_NOTE',
-      payload: { position }
-    });
-  }, []);
+  const createNote = useCallback(
+    (position: { x: number; y: number }) => {
+      dispatch({
+        type: 'CREATE_NOTE',
+        payload: { position }
+      });
+    },
+    [dispatch]
+  );
 
-  const updateNote = useCallback((id: string, updates: Partial<NoteType>) => {
-    dispatch({ type: 'UPDATE_NOTE', payload: { id, updates } });
-  }, []);
+  const updateNote = useCallback(
+    (id: string, updates: Partial<NoteType>) => {
+      dispatch({ type: 'UPDATE_NOTE', payload: { id, updates } });
+    },
+    [dispatch]
+  );
 
-  const deleteNote = useCallback((id: string) => {
-    dispatch({ type: 'DELETE_NOTE', payload: { id } });
-  }, []);
+  const deleteNote = useCallback(
+    (id: string) => {
+      dispatch({ type: 'DELETE_NOTE', payload: { id } });
+    },
+    [dispatch]
+  );
 
-  const bringToFront = useCallback((id: string) => {
-    dispatch({ type: 'REORDER_NOTE', payload: { id } });
-  }, []);
+  const bringToFront = useCallback(
+    (id: string) => {
+      dispatch({ type: 'REORDER_NOTE', payload: { id } });
+    },
+    [dispatch]
+  );
+
+  const setTrashActive = useCallback(
+    (active: boolean) => {
+      dispatch({ type: 'SET_TRASH_ACTIVE', payload: active });
+    },
+    [dispatch]
+  );
 
   const handleBoardClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
       createNote({ x: e.clientX - 100, y: e.clientY - 50 });
     }
   };
+
+
 
   return (
     <div className="board" onClick={handleBoardClick}>
@@ -52,9 +75,7 @@ export const Board: React.FC = () => {
           onDelete={deleteNote}
           onBringToFront={bringToFront}
           trashActive={state.trashActive}
-          setTrashActive={(active) =>
-            dispatch({ type: 'SET_TRASH_ACTIVE', payload: active })
-          }
+          setTrashActive={setTrashActive}
         />
       ))}
       <TrashZone active={state.trashActive} />

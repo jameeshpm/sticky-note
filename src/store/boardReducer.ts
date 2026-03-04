@@ -15,7 +15,10 @@ export const initialState: BoardState = {
   maxZIndex: 0
 };
 
-export function boardReducer(state: BoardState, action: Action): BoardState {
+export function boardReducer(state: BoardState | undefined, action: Action): BoardState {
+  if (!state) {
+    state = initialState;
+  }
   switch (action.type) {
     case 'CREATE_NOTE': {
       const newNote: Note = {

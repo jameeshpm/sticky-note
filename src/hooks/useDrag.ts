@@ -19,6 +19,8 @@ export function useDrag({ note, onDragStart, onDragMove, onDragEnd }: UseDragPro
     onDragStart(note.id, e);
   };
 
+  
+
   useEffect(() => {
     if (!isDragging) return;
 

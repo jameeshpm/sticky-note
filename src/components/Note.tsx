@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, memo } from 'react';
 import { Note as NoteType } from '../types';
 import { useDrag } from '../hooks/useDrag';
 import { useResize } from '../hooks/useResize';
@@ -15,7 +15,7 @@ interface NoteProps {
 
 const NOTE_COLORS = ['#FFE68F', '#FFB3BA', '#BAFFC9', '#BAE1FF', '#E4C1F9', '#FFD6A5'];
 
-export const Note: React.FC<NoteProps> = ({
+const NoteComponent: React.FC<NoteProps> = ({
   note,
   onUpdate,
   onDelete,
@@ -24,7 +24,7 @@ export const Note: React.FC<NoteProps> = ({
   setTrashActive
 }) => {
   const [isEditing, setIsEditing] = useState<boolean>(false);
-  const noteRef = useRef<HTMLDivElement>(null);
+  const noteRef = useRef<HTMLDivElement | null>(null);
   const editableContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -67,6 +67,8 @@ export const Note: React.FC<NoteProps> = ({
     }
   };
 
+
+
   const handleDragEnd = (): void => {
     if (trashActive) {
       onDelete(note.id);
@@ -90,11 +92,13 @@ export const Note: React.FC<NoteProps> = ({
 
   const handleDoubleClick = (): void => {
     setIsEditing(true);
+    onBringToFront(note.id);
   };
 
   const handleBlur = (e: React.FocusEvent<HTMLDivElement>): void => {
     setIsEditing(false);
     onUpdate(note.id, { content: e.currentTarget.textContent || '' });
+    onBringToFront(note.id);
   };
 
   const handleContentInput = (e: React.FormEvent<HTMLDivElement>): void => {
@@ -159,3 +163,5 @@ export const Note: React.FC<NoteProps> = ({
     </div>
   );
 };
+
+export const Note = memo(NoteComponent);
